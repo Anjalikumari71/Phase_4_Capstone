@@ -1,12 +1,13 @@
 # NetPulse Full Stack
 
-NetPulse is a FastAPI network-device API with a React + Vite management
-interface.
+NetPulse is a FastAPI network-device API with a React + Vite operations
+dashboard. The frontend supports device registration, inventory, deletion,
+backend health, and alert history.
 
-## Backend baseline
+## Backend
 
-The backend is in `backend/` and stores devices in memory for the lifetime of
-the process.
+The backend is in `backend/` and uses in-memory storage, so devices and alerts
+are cleared when the API process restarts.
 
 ```bash
 cd backend
@@ -20,7 +21,38 @@ uvicorn app.main:app --reload
 The API documentation is available at http://localhost:8000/docs and health
 checks at http://localhost:8000/health.
 
-## Versioning
+## Frontend
 
-`VERSION` tracks the application version. Git tags mark the verified backend
-baseline and later full-stack release.
+In another terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Open http://localhost:5173. `VITE_API_BASE_URL` configures the backend URL.
+Cross-origin requests from the Vite development origin are enabled in FastAPI.
+
+## Checks
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+## Contract-first workflow
+
+When using Copilot to extend the frontend, attach
+`#file:backend/app/models.py` and `#file:backend/app/routes/devices.py`.
+Implement API wrappers under `frontend/src/api/` before connecting them to
+pages, and keep loading and error states explicit.
+
+## Versioning and Git
+
+`VERSION` and `frontend/package.json` carry the application version. The
+verified backend baseline is tagged `v1.0.0-backend`; the integrated app is
+tagged `v1.1.0`. Push the `main` branch and tags after configuring a GitHub
+remote with `git push origin main --tags`.
