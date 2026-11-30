@@ -18,6 +18,9 @@ class InMemoryDeviceRepository:
         device = self._devices.get(device_id)
         return device.model_copy(deep=True) if device else None
 
+    def delete_device(self, device_id: str) -> bool:
+        return self._devices.pop(device_id, None) is not None
+
     def update_status(
         self, device_id: str, status: DeviceStatus
     ) -> DeviceResponse | None:

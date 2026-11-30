@@ -44,7 +44,20 @@ def test_missing_device_raises_error(service: DeviceService) -> None:
         service.get("missing")
 
     with pytest.raises(DeviceNotFoundError):
+        service.delete("missing")
+
+    with pytest.raises(DeviceNotFoundError):
         service.update_status("missing", "offline")
+
+
+def test_delete_device(service: DeviceService) -> None:
+    service.register(make_device())
+
+    service.delete("RTR-101")
+
+    assert service.list() == []
+    with pytest.raises(DeviceNotFoundError):
+        service.get("RTR-101")
 
 
 def test_initial_offline_registration_does_not_create_alert(

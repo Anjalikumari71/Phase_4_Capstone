@@ -31,6 +31,10 @@ class DeviceService:
             raise DeviceNotFoundError(device_id)
         return device
 
+    def delete(self, device_id: str) -> None:
+        if not self.repository.delete_device(device_id):
+            raise DeviceNotFoundError(device_id)
+
     def update_status(self, device_id: str, status: DeviceStatus) -> DeviceResponse:
         existing = self.repository.get_device(device_id)
         if existing is None:

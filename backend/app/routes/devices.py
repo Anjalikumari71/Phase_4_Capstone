@@ -43,6 +43,18 @@ def get_device(device_id: str) -> DeviceResponse:
         raise HTTPException(status_code=404, detail="Device not found") from exc
 
 
+@router.delete(
+    "/devices/{device_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses={404: {"description": "Device not found."}},
+)
+def delete_device(device_id: str) -> None:
+    try:
+        service.delete(device_id)
+    except DeviceNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Device not found") from exc
+
+
 @router.patch(
     "/devices/{device_id}/status",
     response_model=DeviceResponse,
