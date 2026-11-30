@@ -54,5 +54,15 @@ pages, and keep loading and error states explicit.
 
 `VERSION` and `frontend/package.json` carry the application version. The
 verified backend baseline is tagged `v1.0.0-backend`; the integrated app is
-tagged `v1.1.0`. Push the `main` branch and tags after configuring a GitHub
-remote with `git push origin main --tags`.
+tagged `v1.1.0`. The app is stored in the `FastAPI_React/` directory of the
+`Anjalikumari71/Phase_4_Capstone` repository. From the repository root, stage
+and push changes with:
+
+```bash
+git add FastAPI_React
+git commit -m "feat: update FastAPI React application"
+git push origin main --tags
+```
+
+The `origin` remote should point to
+`https://github.com/Anjalikumari71/Phase_4_Capstone.git`.
